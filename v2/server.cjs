@@ -1,0 +1,1 @@
+const http=require('http');const fs=require('fs');const path=require('path');http.createServer((q,r)=>{if(q.url==='/health'){r.end('ok');return}r.setHeader('Content-Type','text/html; charset=utf-8');r.end(fs.readFileSync(path.join(__dirname,'play.html')))}).listen(process.env.PORT||3000,'0.0.0.0');
